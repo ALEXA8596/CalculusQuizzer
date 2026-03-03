@@ -1,0 +1,515 @@
+/* Image Editor Styles */
+
+.image-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.editor-section {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.editor-section h4 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.editor-section h5 {
+  margin: 1rem 0 0.5rem 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Image Uploader */
+.image-uploader {
+  width: 100%;
+}
+
+.upload-zone {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-active {
+  border-color: #007bff;
+  background: #f8f9ff;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.upload-text {
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+.upload-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.upload-error {
+  color: #dc3545;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.image-preview-container {
+  text-align: center;
+}
+
+.uploaded-image-preview {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.image-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.image-info span {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.clear-image-btn {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #dc3545;
+  border-radius: 4px;
+  background: white;
+  color: #dc3545;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.clear-image-btn:hover {
+  background: #dc3545;
+  color: white;
+}
+
+/* Region Selector */
+.region-selector {
+  width: 100%;
+}
+
+.region-selector-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #999;
+  border: 1px dashed #ddd;
+  border-radius: 4px;
+}
+
+.selector-instructions {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.region-canvas {
+  border: 1px solid #ddd;
+  cursor: crosshair;
+  max-width: 100%;
+}
+
+/* Region Config Panel */
+.region-config-panel {
+  padding: 1rem;
+  background: white;
+  border-radius: 4px;
+}
+
+.region-config-panel.empty {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+}
+
+.config-group {
+  margin-bottom: 1rem;
+}
+
+.config-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.config-group input[type="text"],
+.config-group input[type="number"],
+.config-group select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.config-group input[type="color"] {
+  width: 50px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.config-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 0.25rem;
+}
+
+.config-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.config-group.half {
+  flex: 1;
+}
+
+.color-with-clear {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.clear-color-btn {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.clear-color-btn:hover {
+  background: #f0f0f0;
+}
+
+.delete-region-btn {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  border: 1px solid #dc3545;
+  border-radius: 4px;
+  background: white;
+  color: #dc3545;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.delete-region-btn:hover {
+  background: #dc3545;
+  color: white;
+}
+
+/* Regions List */
+.regions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.region-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.region-list-item:hover {
+  border-color: #007bff;
+  background: #f8f9ff;
+}
+
+.region-list-item.selected {
+  border-color: #007bff;
+  background: #e7f3ff;
+}
+
+.region-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.region-dims {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* Interactive Region Selector Enhancements */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-header h4 {
+  margin: 0;
+}
+
+.editor-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  border-color: #007bff;
+  background: #f8f9ff;
+}
+
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toggle-control {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: #555;
+  cursor: pointer;
+}
+
+.toggle-control input[type="checkbox"] {
+  cursor: pointer;
+}
+
+/* Selector Toolbar */
+.selector-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selector-instructions {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.zoom-controls button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-controls button:hover:not(:disabled) {
+  border-color: #007bff;
+  background: #f8f9ff;
+}
+
+.zoom-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zoom-controls span {
+  font-size: 0.85rem;
+  color: #666;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* Canvas Container */
+.canvas-container {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #f5f5f5;
+  padding: 10px;
+}
+
+.region-canvas {
+  display: block;
+  cursor: crosshair;
+  max-width: 100%;
+}
+
+.region-canvas:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Selection Info Bar */
+.selection-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  margin-top: 0.5rem;
+  background: #e7f3ff;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: #0056b3;
+}
+
+.keyboard-hints {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* Test Variables Section */
+.preview-vars-section {
+  background: #f0f7ff;
+  border-color: #b8daff;
+}
+
+.section-hint {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0 0 1rem 0;
+}
+
+.test-variables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.test-var-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.test-var-input label {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #007bff;
+}
+
+.test-var-input input {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.test-var-input input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+/* Region List Enhancements */
+.region-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  gap: 0.5rem;
+}
+
+.region-list-item .delete-region-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #999;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.region-list-item .delete-region-btn:hover {
+  background: #fee;
+  color: #dc3545;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .selector-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .selection-info {
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+  }
+}
