@@ -35,6 +35,7 @@ const initialState = {
     prompt: '',
     promptImage: null,
     vars: {},
+    sanityCheck: '',
     options: [],
     blanks: [],
     pairs: [],
@@ -115,13 +116,16 @@ const SetCreator = ({ onExit }) => {
       const generated = generateProblem({
         vars: q.vars,
         question: q.prompt,
-        answer: q.answer.value || ''
+        answer: q.answer.value || '',
+        sanityCheck: q.sanityCheck || null
       });
       setPreviewQuestion({
         ...q,
         prompt: generated.prompt,
         _generatedAnswer: generated.expectedAnswer,
-        _context: generated.context
+        _context: generated.context,
+        _sanityCheckPassed: generated.sanityCheckPassed,
+        _attempts: generated.attempts
       });
     } else {
       setPreviewQuestion(q);
@@ -447,6 +451,25 @@ const Step3Prompt = ({ state, dispatch }) => {
         />
         <button onClick={addVariable} className="secondary-btn">Add</button>
       </div>
+
+      {/* Sanity Check - only shown if there are variables */}
+      {Object.keys(currentQuestion.vars || {}).length > 0 && (
+        <div className="form-group" style={{ marginTop: '1rem' }}>
+          <label>Sanity Check (optional)</label>
+          <p className="help-text">
+            A JavaScript expression that must be true for generated values to be valid. 
+            If false, new values are generated. Use variable names directly.
+          </p>
+          <input
+            value={currentQuestion.sanityCheck || ''}
+            onChange={(e) => dispatch({ type: 'UPDATE_QUESTION', payload: { sanityCheck: e.target.value }})}
+            placeholder='e.g., "b * b >= 4 * a * c" or "denominator !== 0"'
+          />
+          <p className="help-text" style={{ marginTop: '0.25rem', fontSize: '0.75rem', color: '#888' }}>
+            Examples: "b * b &gt;= 4 * a * c" (quadratic has real roots), "x !== y" (distinct values)
+          </p>
+        </div>
+      )}
 
       <hr />
 
@@ -1115,6 +1138,17 @@ const Step6Preview = ({ state, dispatch, previewQuestion, onGeneratePreview, exp
               {previewQuestion._generatedAnswer && (
                 <div className="generated-answer">
                   <strong>Expected:</strong> {previewQuestion._generatedAnswer}
+                </div>
+              )}
+              {previewQuestion._context && (
+                <div className="generated-context" style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: '#666' }}>
+                  <strong>Generated Values:</strong> {JSON.stringify(previewQuestion._context)}
+                </div>
+              )}
+              {previewQuestion._attempts > 1 && (
+                <div className="sanity-check-info" style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: previewQuestion._sanityCheckPassed ? '#28a745' : '#dc3545' }}>
+                  <strong>Sanity Check:</strong> {previewQuestion._sanityCheckPassed ? 'Passed' : 'Failed'} 
+                  {previewQuestion._attempts > 1 && ` (${previewQuestion._attempts} attempts)`}
                 </div>
               )}
             </div>

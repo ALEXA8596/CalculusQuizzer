@@ -354,6 +354,34 @@ For generating randomized practice problems, add a `vars` object:
 - `'choices:[1,2,3]'` → Random selection from array
 - `'a + b'` → JavaScript expression using previous vars
 
+### Sanity Check (`sanityCheck`)
+
+Use `sanityCheck` to ensure generated values produce valid questions. This is a JavaScript expression that must evaluate to `true`. If it evaluates to `false`, new random values are generated (up to 100 attempts).
+
+**Common use cases:**
+- Quadratic formula: `'b * b >= 4 * a * c'` (ensures real solutions)
+- Avoiding division by zero: `'denominator !== 0'`
+- Ensuring distinct values: `'x !== y'`
+- Valid fractions: `'gcd(numerator, denominator) !== denominator'`
+
+**Example with sanity check:**
+```javascript
+{
+  id: 'dyn_quadratic',
+  type: 'fill-blank',
+  prompt: 'Find the roots of {a}x² + {b}x + {c} = 0',
+  vars: {
+    a: '1..5',
+    b: '-10..10',
+    c: '-10..10',
+    discriminant: 'b * b - 4 * a * c'
+  },
+  sanityCheck: 'b * b >= 4 * a * c',  // Ensures real solutions exist
+  answer: { value: '{root1}, {root2}' },
+  difficulty: 'medium'
+}
+```
+
 ---
 
 ## Guidelines
@@ -365,6 +393,7 @@ For generating randomized practice problems, add a `vars` object:
 - Vary question types to test different skills
 - Use appropriate difficulty levels
 - Double-escape backslashes in LaTeX (`\\frac` not `\frac`)
+- Add `sanityCheck` for dynamic questions where certain variable combinations are invalid
 
 ### DON'T:
 - Use duplicate IDs within a topic
@@ -372,6 +401,7 @@ For generating randomized practice problems, add a `vars` object:
 - Use `correctIndex` values beyond the options array length
 - Mix up zero-based indices (first option = index 0)
 - Leave `correctItems` or `correctOrder` arrays mismatched with item IDs
+- Create `sanityCheck` expressions that are impossible or rarely satisfiable
 
 ---
 
@@ -681,4 +711,5 @@ Name the file: `{category}.v1.0.0.js`
 - [ ] All `correctIndex` values are valid (zero-based, within options array)
 - [ ] All `correctIndices`, `correctOrder`, `correctItems` reference valid IDs
 - [ ] LaTeX uses double backslashes (`\\frac`, not `\frac`)
+- [ ] Dynamic questions with invalid value combinations include a `sanityCheck`
 - [ ] Both named export (`export const PROBLEM_SET`) and default export included

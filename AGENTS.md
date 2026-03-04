@@ -261,7 +261,32 @@ vars: {
 - In prompts/answers: `{varName}` (single braces)
 - In image templates: `{{varName}}` (double braces)
 
-### Example Dynamic Question
+### Sanity Check (Validation)
+Use `sanityCheck` to ensure generated values produce valid questions. If the check fails, new values are generated (up to 100 attempts).
+
+```javascript
+sanityCheck: 'b * b >= 4 * a * c'  // Quadratic has real roots
+sanityCheck: 'denominator !== 0'   // No division by zero
+sanityCheck: 'x !== y'             // Distinct values
+```
+
+### Example Dynamic Question with Sanity Check
+```javascript
+{
+  type: 'fill-blank',
+  prompt: 'Solve: {a}x² + {b}x + {c} = 0',
+  vars: {
+    a: '1..5',
+    b: '-10..10',
+    c: '-10..10',
+    discriminant: 'b * b - 4 * a * c'
+  },
+  sanityCheck: 'b * b >= 4 * a * c',  // Ensures real solutions
+  answer: { value: '{ans}' }
+}
+```
+
+### Example Dynamic Question (Basic)
 ```javascript
 {
   type: 'fill-blank',

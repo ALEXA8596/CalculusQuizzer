@@ -6,51 +6,45 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import QuestionRenderer from './questions/QuestionRenderer';
 import { validateAnswer, getPartialScore } from '../utils/answerValidator';
+import { generateContext, evaluateSanityCheck } from '../utils/problemGen';
 import 'mathlive';
 import './EnhancedQuiz.css';
 
 /**
  * Process a question with dynamic variables
  * Generates random values and substitutes them into the prompt and answer
+ * Respects sanityCheck to ensure generated values are valid
+ * @param {Object} question - Question with optional vars and sanityCheck
+ * @param {number} maxAttempts - Maximum regeneration attempts for sanityCheck
+ * @returns {Object} - Processed question with substituted values
  */
-const processQuestion = (question) => {
+const processQuestion = (question, maxAttempts = 100) => {
   if (!question.vars) {
     return question; // No dynamic vars, return as-is
   }
 
-  const context = {};
+  let context = {};
+  let attempts = 0;
 
-  // Generate random values based on var definitions
-  Object.keys(question.vars).forEach(key => {
-    const rule = question.vars[key];
+  // Generate random values, retrying if sanity check fails
+  do {
+    context = generateContext(question.vars);
+    attempts++;
     
-    if (typeof rule === 'string') {
-      if (rule.includes('..')) {
-        // Range: "min..max"
-        const [min, max] = rule.split('..').map(Number);
-        context[key] = Math.floor(Math.random() * (max - min + 1)) + min;
-      } else if (rule.startsWith('choices:')) {
-        // Choices: "choices:[2,4,6]"
-        try {
-          const arr = JSON.parse(rule.substring(8));
-          context[key] = arr[Math.floor(Math.random() * arr.length)];
-        } catch (e) { context[key] = 0; }
-      } else {
-        // Expression dependent on previous vars (e.g., "a * t")
-        try {
-          const keys = Object.keys(context);
-          const values = Object.values(context);
-          const func = new Function(...keys, `return ${rule};`);
-          context[key] = func(...values);
-        } catch (e) {
-          console.error('Error evaluating expression:', rule, e);
-          context[key] = 0;
-        }
-      }
-    } else if (typeof rule === 'number') {
-      context[key] = rule;
+    // If no sanity check or it passes, we're done
+    if (!question.sanityCheck || evaluateSanityCheck(question.sanityCheck, context)) {
+      break;
     }
-  });
+    
+    // Log warning if approaching max attempts
+    if (attempts === maxAttempts - 1) {
+      console.warn(`Sanity check "${question.sanityCheck}" difficult to satisfy for question ${question.id}`);
+    }
+  } while (attempts < maxAttempts);
+
+  if (attempts >= maxAttempts && question.sanityCheck) {
+    console.error(`Failed to satisfy sanity check "${question.sanityCheck}" after ${maxAttempts} attempts`);
+  }
 
   // Replace {var} placeholders in strings
   const replaceVars = (template) => {

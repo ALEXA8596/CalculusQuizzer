@@ -91,6 +91,14 @@
  */
 
 /**
+ * @typedef {string} SanityCheck
+ * A JavaScript expression that evaluates to true/false using generated variables.
+ * If the expression evaluates to false, the question is regenerated with new random values.
+ * Example: "b * b >= 4 * a * c" ensures quadratic formula has real solutions.
+ * Example: "denominator !== 0" prevents division by zero.
+ */
+
+/**
  * Answer types based on question type:
  * - multiple-choice: { correctIndex: number }
  * - true-false: { correct: boolean }
@@ -129,6 +137,7 @@
  * @property {OrderItem[]} [orderItems] - For ordering questions
  * @property {DropdownConfig[]} [dropdowns] - For multiple dropdown questions
  * @property {VariableDefinitions} [vars] - Variable definitions for dynamic generation
+ * @property {SanityCheck} [sanityCheck] - Expression to validate generated variables (regenerates if false)
  * @property {Answer} answer - Answer configuration
  * @property {ImageConfig} [answerImage] - Optional image for the answer
  * @property {Difficulty} [difficulty] - Question difficulty

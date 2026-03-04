@@ -58,7 +58,7 @@ export function convertLegacyTopic(legacyTopic) {
   // Convert problems to fill-blank questions with variables
   if (legacyTopic.problems) {
     legacyTopic.problems.forEach(problem => {
-      questions.push({
+      const question = {
         id: problem.id,
         type: 'fill-blank',
         prompt: problem.question,
@@ -67,7 +67,12 @@ export function convertLegacyTopic(legacyTopic) {
           value: problem.answer
         },
         difficulty: 'medium'
-      });
+      };
+      // Preserve sanityCheck if present in legacy format
+      if (problem.sanityCheck) {
+        question.sanityCheck = problem.sanityCheck;
+      }
+      questions.push(question);
     });
   }
   
